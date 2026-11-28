@@ -155,4 +155,10 @@ $('moveHere').addEventListener('click', async () => {
   await load();
 });
 $('clearSelection').addEventListener('click', () => { selected.clear(); render(); });
+$('shutdownPc').addEventListener('click', async () => {
+  if (!confirm('このPCをシャットダウンします。未保存の作業を保存してから続けてください。')) return;
+  if (prompt('確認のため SHUTDOWN と入力してください') !== 'SHUTDOWN') { notify('キャンセルしました'); return; }
+  try { await api('/api/power/shutdown', { method: 'POST' }); notify('PCをシャットダウンします'); }
+  catch (err) { notify(err.message); }
+});
 if (config.local || config.tail) load(null);
