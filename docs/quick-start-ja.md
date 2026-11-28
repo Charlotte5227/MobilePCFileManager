@@ -19,6 +19,13 @@
    家のPrivateネットワークとTailscaleインターフェースに限定してTCP 5187を許可します。ファイル管理Agentに対するルーターのポート転送は作らないでください。
 
 5. `ipconfig`からWi-Fi IPv4アドレスを、`tailscale ip -4`からTailscale IPv4アドレスを確認します。
+6. Agentをログイン後に自動起動する場合は、通常のPowerShellで次を実行します（昇格しません）。
+
+   ```powershell
+   .\scripts\Register-AgentStartup.ps1
+   ```
+
+   Agentは現在のユーザーがWindowsにサインインした後に起動します。サインイン画面のままではファイル操作できません。解除は`-Remove`を付けて実行します。
 
 ## Androidアプリのインストール
 
