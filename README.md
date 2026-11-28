@@ -6,7 +6,7 @@ Windows PC and Android phone file manager connected over the home Wi-Fi or Tails
 
 The repository is being built as a standalone project. PCtoPC was provided as a networking reference only; this project does not depend on it.
 
-The first milestone is a Windows file server with a phone-friendly web client. It lists all mounted drives and folders available to the signed-in Windows user. Windows access checks remain in force. On the phone, use the local Wi-Fi address first and keep the Tailscale address as a fallback for use away from home. The web client supports browsing, opening supported files on the phone, opening an explicitly selected item on the PC, creating folders, renaming, and moving files.
+The first milestone is a Windows file server with a phone-friendly web client. It lists all mounted drives and folders available to the signed-in Windows user. Windows access checks remain in force. On the phone, use the local Wi-Fi address first and keep the Tailscale address as a fallback for use away from home. The web client supports browsing, opening supported files on the phone, opening an explicitly selected item on the PC, creating folders, renaming, moving files, and confirmed PC shutdown.
 
 ## Security model
 
@@ -15,6 +15,7 @@ The first milestone is a Windows file server with a phone-friendly web client. I
 - The server requires a random access token and rejects clients outside private LAN and Tailscale IPv4 ranges.
 - Configure Windows Firewall to allow the server only on the home Private profile and the Tailscale interface. Do not create a Public profile or router port-forward rule.
 - A native Android client and encrypted local Wi-Fi transport are planned before treating this prototype as suitable for sensitive files.
+- Remote power-on requires an Android-native WoL sender or an always-on relay; it is not yet included in this web prototype.
 
 ## Project layout
 
