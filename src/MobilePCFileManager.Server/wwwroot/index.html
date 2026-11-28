@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>Mobile PC File Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">WINDOWS FILE MANAGER</div><h1>PCファイル</h1></div>
+    <button id="settingsButton" class="icon-button" aria-label="接続設定">⚙</button>
+  </header>
+  <main>
+    <section class="connection"><span id="connectionDot" class="dot"></span><span id="connectionStatus">接続先を設定してください</span><button id="refreshButton" class="text-button">更新</button></section>
+    <section id="settings" class="settings panel">
+      <h2>PCへの接続</h2>
+      <label>家のWi-Fiアドレス<input id="localUrl" placeholder="http://192.168.1.20:5187" inputmode="url"></label>
+      <label>Tailscaleアドレス<input id="tailUrl" placeholder="http://100.x.x.x:5187" inputmode="url"></label>
+      <label>アクセストークン<input id="token" placeholder="PCのAgent起動時に表示されたトークン" autocomplete="off"></label>
+      <label>接続方法<select id="connectionMode"><option value="auto">自動（Wi-Fiを先に試す）</option><option value="local">Wi-Fi</option><option value="tail">Tailscale</option></select></label>
+      <button id="saveSettings" class="primary">保存して接続</button>
+      <p class="hint">家ではWi-FiのPCアドレスを先に試し、つながらない場合はTailscaleへ切り替えます。</p>
+    </section>
+    <section class="toolbar">
+      <div id="breadcrumbs" class="breadcrumbs"></div>
+      <div class="toolbar-actions">
+        <button id="newFolder" class="secondary">＋ フォルダー</button>
+        <button id="moveHere" class="secondary" disabled>選択をここへ移動</button>
+      </div>
+    </section>
+    <div id="selectionBar" class="selection-bar hidden"><span id="selectionCount">0件選択中</span><button id="clearSelection" class="text-button">選択解除</button></div>
+    <section id="items" class="items"><div class="empty">接続先を設定してください</div></section>
+  </main>
+  <template id="itemTemplate">
+    <article class="item">
+      <input class="select" type="checkbox" aria-label="選択">
+      <div class="item-icon"></div>
+      <button class="item-main"><span class="item-name"></span><span class="item-meta"></span></button>
+      <button class="more" aria-label="操作">⋮</button>
+    </article>
+  </template>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
