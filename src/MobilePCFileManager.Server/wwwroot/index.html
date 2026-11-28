@@ -21,6 +21,7 @@
       <label>アクセストークン<input id="token" placeholder="PCのAgent起動時に表示されたトークン" autocomplete="off"></label>
       <label>接続方法<select id="connectionMode"><option value="auto">自動（Wi-Fiを先に試す）</option><option value="local">Wi-Fi</option><option value="tail">Tailscale</option></select></label>
       <button id="saveSettings" class="primary">保存して接続</button>
+      <button id="shutdownPc" class="danger">PCをシャットダウン</button>
       <p class="hint">家ではWi-FiのPCアドレスを先に試し、つながらない場合はTailscaleへ切り替えます。</p>
     </section>
     <section class="toolbar">
