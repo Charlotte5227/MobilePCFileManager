@@ -1,5 +1,8 @@
 **/bin/
 **/obj/
+android/.gradle/
+android/local.properties
+android/**/build/
 .vs/
 *.user
 *.suo
