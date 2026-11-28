@@ -96,6 +96,7 @@ public final class MainActivity extends Activity {
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.VERTICAL);
         actions.addView(actionButton("更新", () -> load(currentPath)));
+        actions.addView(actionButton("⬆ 一つ上へ", this::goUp));
         actions.addView(actionButton("＋ フォルダー作成", this::createFolder));
         actions.addView(actionButton("家のWi-Fiで起動信号を送る", () -> confirmWake(false)));
         actions.addView(actionButton("外出先から起動信号を送る", () -> confirmWake(true)));
@@ -121,6 +122,14 @@ public final class MainActivity extends Activity {
                 if (item != null) addItem(item);
             }
         });
+    }
+
+    private void goUp() {
+        if (currentPath == null || currentPath.length() <= 3) { load(null); return; }
+        String trimmed = currentPath.replaceAll("[\\\\/]+$", "");
+        int separator = trimmed.lastIndexOf('\\');
+        String parent = separator <= 2 ? trimmed.substring(0, 2) + "\\" : trimmed.substring(0, separator);
+        load(parent);
     }
 
     private void addItem(JSONObject item) {
