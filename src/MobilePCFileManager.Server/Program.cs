@@ -179,6 +179,22 @@ app.MapPost("/api/move", (MoveRequest request) =>
     return Results.Ok(new { path = destination });
 });
 
+app.MapPost("/api/power/shutdown", () =>
+{
+    _ = Task.Run(async () =>
+    {
+        await Task.Delay(TimeSpan.FromSeconds(3));
+        using var shutdown = new Process();
+        shutdown.StartInfo = new ProcessStartInfo { FileName = "shutdown.exe", UseShellExecute = false, CreateNoWindow = true };
+        shutdown.StartInfo.ArgumentList.Add("/s");
+        shutdown.StartInfo.ArgumentList.Add("/t");
+        shutdown.StartInfo.ArgumentList.Add("0");
+        try { shutdown.Start(); }
+        catch (Exception ex) { Console.Error.WriteLine($"Shutdown request failed: {ex.Message}"); }
+    });
+    return Results.Accepted("/api/power/shutdown", new { scheduled = true, delaySeconds = 3 });
+});
+
 app.MapGet("/api/status", () => Results.Ok(new { version = "0.1.0", computer = Environment.MachineName }));
 
 Console.WriteLine("MobilePCFileManager Agent is running.");
